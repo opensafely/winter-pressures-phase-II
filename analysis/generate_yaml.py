@@ -378,6 +378,23 @@ yaml_other = """
     outputs:
       moderately_sensitive:
         duplicate_summary: output/practice_measures_resp/duplicate_summary_test.csv
+  
+  calculate_correlations:
+    run: r:v2 analysis/correlations.r --practice_measures 
+    needs: [generate_pre_processing_practice_resp, generate_pre_processing_practice_subgroup_appts_table]
+    outputs:
+      moderately_sensitive:
+        correlation_plots: output/practice_measures_correlations/correlations_*_heatmap.png
+        correlation_tables: output/practice_measures_correlations/correlations.csv
+  
+  #test version
+  calculate_correlations_test:
+      run: r:v2 analysis/correlations.r --test
+      needs: [generate_pre_processing_practice_resp_test, generate_pre_processing_practice_subgroup_appts_table_test]
+      outputs:
+        moderately_sensitive:
+          correlation_plots: output/practice_measures_correlations/correlations_*_heatmap_test.png
+          correlation_tables: output/practice_measures_correlations/correlations_test.csv
 """
 
 yaml_yearly = " \n # --------------- VISUALIZATION ACTIONS  WEEKLY------------------------------------------"
